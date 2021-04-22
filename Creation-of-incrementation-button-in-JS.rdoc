@@ -1,4 +1,4 @@
-## HTML
+== HTML
 
 <td >
 <div class="input-group">
@@ -15,3 +15,46 @@
  </span
 </div>
 </td>
+
+== JS JQUERY
+    // INCREASE QUANTITY    
+    $('#order-detail').on('click','.quantity-btn-plus', function(e) {
+        
+        //#qty is the id of input balise object
+        qty = $(this).parent('.input-group-btn').parent('.input-group')
+        .find('#qty');
+        
+        e.preventDefault();
+        // Get value in the input field
+        menu_quantity = parseInt(qty.val());
+        menu_quantity++;
+        // Increment the value use double quote for number->string
+        qty.val(menu_quantity+'');
+
+        //<input value=""> -> update the attribut(value) with the new quantity
+        menu_quantity = parseInt(qty.val());
+        qty.attr('value', menu_quantity);         
+
+        //catch <td>elements for total && price 
+        //Methode1 with DOM
+        let td_total = $(this).parent('.input-group-btn')
+                        .parent('.input-group').parent().next();
+        let td_price = $(this).parent('.input-group-btn')
+                        .parent('.input-group').parent().prev();
+        
+        //Methode2 with "id" in balise
+        //button_idx = $(this).attr('id').split('-')[1];
+        //let td_price = $(`#price-${idx}`);
+        //let td_total = $(`#price_${idx}`);
+        
+        //For the menu selected get the price and calculate the new total
+        let total = 0.00;
+        let menu_price = 0.00;
+        menu_price = parseFloat(td_price.html());
+        
+        total = menu_price*menu_quantity;
+        //we put the new amount in <td> of total price
+        td_total.html(total);
+         
+       
+    });
